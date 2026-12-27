@@ -1,0 +1,8 @@
+.env*
+**/*.key
+**/__pycache__/
+test.mjs
+.ruff_cache/
+README.md
+import_data.py
+server.py

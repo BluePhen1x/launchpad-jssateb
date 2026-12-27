@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="theme-color" content="#faf9f4" />
+    <meta
+      name="description"
+      content="Explore JSSATE Bengaluru’s 2023 placement report, compare recruiters by branch and prepare for your next interview."
+    />
+    <title>Launchpad — JSSATE Bengaluru placements</title>
+    <link rel="icon" href="/plane.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" href="/fonts/dm-sans-normal.woff2" type="font/woff2" crossorigin />
+    <link rel="preload" as="image" href="/campus.webp" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Chats">
+        <button class="brand" aria-label="Launchpad home" data-home>
+          <img src="/plane.svg" alt="" width="39" height="36" />Launchpad
+        </button>
+        <span class="college">JSSATE Bengaluru</span>
+        <button id="history" aria-label="Chat history" aria-haspopup="dialog">
+          <i data-icon="history"></i><span>History</span>
+        </button>
+        <button class="new" data-home><i data-icon="plus"></i>New chat</button>
+      </nav>
+    </header>
+
+    <main class="home" id="main">
+      <section class="hero" aria-label="Placement assistant">
+        <div class="intro">
+          <h1>
+            <span
+              >Let’s talk<svg viewBox="0 0 45 44" fill="none" aria-hidden="true">
+                <path
+                  d="M5 24Q6 16 9 4M17 30Q26 19 34 13M23 40L41 36"
+                  stroke="currentColor"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                /></svg
+            ></span>
+            <em>placements.</em>
+          </h1>
+          <p>Your guide to JSSATE Bengaluru’s placement data.</p>
+        </div>
+        <img
+          class="campus"
+          src="/campus.webp"
+          alt="A Block at JSSATE Bengaluru, illustrated in two-colour ink"
+          width="1600"
+          height="800"
+          fetchpriority="high"
+        />
+      </section>
+
+      <section id="chat" aria-label="Conversation" hidden></section>
+      <div id="status" role="status" class="sr-only"></div>
+
+      <div class="dock">
+        <form id="composer">
+          <textarea
+            id="query"
+            aria-label="Placement question"
+            rows="1"
+            maxlength="400"
+            placeholder="Ask about companies, packages, branches…"
+            enterkeyhint="send"
+          ></textarea>
+          <div class="controls">
+            <div class="modes" role="group" aria-label="Answer with">
+              <button type="button" id="local" aria-pressed="true">
+                <i data-icon="book"></i>2023 report
+              </button>
+              <button type="button" id="ai" aria-pressed="false"><i data-icon="gemini"></i>Gemini</button>
+            </div>
+            <button id="send" aria-label="Send question"><i data-icon="up"></i></button>
+          </div>
+        </form>
+        <p class="notice" id="notice" hidden></p>
+      </div>
+
+      <section class="starters" aria-labelledby="explore">
+        <div class="section-heading">
+          <h2 id="explore">Quick starts</h2>
+          <button id="shuffle"><i data-icon="shuffle"></i>Shuffle</button>
+        </div>
+        <div id="suggestions"></div>
+      </section>
+      <footer>
+        <a href="https://jssateb.ac.in/placement" target="_blank" rel="noopener"
+          ><i data-icon="university"></i> JSSATEB Placement Cell <i data-icon="out"></i
+        ></a>
+        <span aria-hidden="true">·</span>
+        <button id="about">About the data</button>
+      </footer>
+    </main>
+
+    <dialog id="historyBox" aria-labelledby="historyTitle">
+      <div class="dialog-head">
+        <h2 id="historyTitle">Chat history</h2>
+        <button data-close aria-label="Close history"><i data-icon="close"></i></button>
+      </div>
+      <p>Chats stay in this tab until you reload.</p>
+      <div id="sessions"></div>
+      <button id="clear"><i data-icon="trash"></i>Clear history</button>
+    </dialog>
+    <dialog id="dataBox" aria-labelledby="dataTitle">
+      <div class="dialog-head">
+        <h2 id="dataTitle">About the data</h2>
+        <button data-close aria-label="Close information"><i data-icon="close"></i></button>
+      </div>
+      <p>
+        Launchpad is a student project based on the 2023 company-wise report from JSS Academy of Technical
+        Education, Bengaluru.
+      </p>
+      <p>
+        The report lists <strong>642 offers</strong>, not 642 unique students. Branch columns add up to 653.
+        Launchpad shows the published figures separately.
+      </p>
+      <p>
+        CTC is annual cost to company in lakhs of rupees. Current vacancies and cutoffs aren’t in the report.
+        The eligibility simulator uses fictional employers.
+      </p>
+      <p>
+        Report queries run on your device. Gemini receives only the question you choose to send and the public
+        report. The server caches those answers for up to a day. Omit personal details and verify any AI
+        advice.
+      </p>
+      <a id="pdf" target="_blank" rel="noopener" href="https://jssateb.ac.in/placement"
+        >View the original report <i data-icon="out"></i
+      ></a>
+    </dialog>
+  </body>
+</html>
